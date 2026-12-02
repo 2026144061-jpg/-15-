@@ -1,0 +1,43 @@
+{
+  "name": "today-what-to-wear",
+  "version": "1.0.0",
+  "description": "오늘은 뭐입지? — 나만의 스마트 옷장",
+  "author": "2026144061-jpg",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis portable",
+    "dist:nsis": "electron-builder --win nsis",
+    "dist:portable": "electron-builder --win portable"
+  },
+  "build": {
+    "appId": "com.todaywhatapp.wear",
+    "productName": "오늘은 뭐입지",
+    "copyright": "Copyright © 2026",
+    "directories": { "output": "dist" },
+    "files": ["index.html", "main.js", "package.json", "assets/**/*"],
+    "asar": true,
+    "win": {
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "portable", "arch": ["x64"] }
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "오늘은 뭐입지"
+    },
+    "portable": {
+      "artifactName": "오늘은-뭐입지-Portable-${version}.${ext}"
+    }
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8"
+  }
+}
